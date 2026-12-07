@@ -1,0 +1,3 @@
+Put the MySQL JDBC driver here, e.g. mysql-connector-j-9.x.x.jar
+Download: https://dev.mysql.com/downloads/connector/j/  (choose "Platform Independent")
+Jars in WEB-INF/lib are picked up by Eclipse and Tomcat automatically.
