@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+"https://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+<session-factory>
+
+<!-- MySQL 9.5 : change username / password to your own MySQL account.
+     Do NOT commit your own password to GitHub. -->
+<property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+<property name="hibernate.connection.url">jdbc:mysql://localhost:3306/sportbooking?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=Asia/Kuala_Lumpur&amp;characterEncoding=UTF-8</property>
+<property name="hibernate.connection.username">root</property>
+<property name="hibernate.connection.password">这里填你自己数据库的密码</property>
+
+<!-- Hibernate 6 dialect -->
+<property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+<!-- Tables are created by database/sportbooking.sql.
+     "validate" only checks that the entity classes match the tables; it never changes them. -->
+<property name="hibernate.hbm2ddl.auto">validate</property>
+<property name="hibernate.show_sql">true</property>
+
+<!-- Register entities -->
+<mapping class="com.sportbooking.entity.Account"/>
+<mapping class="com.sportbooking.entity.User"/>
+<mapping class="com.sportbooking.entity.Admin"/>
+<mapping class="com.sportbooking.entity.FacilityCategory"/>
+<mapping class="com.sportbooking.entity.Facility"/>
+<mapping class="com.sportbooking.entity.TimeSlot"/>
+<mapping class="com.sportbooking.entity.Equipment"/>
+<mapping class="com.sportbooking.entity.Booking"/>
+<mapping class="com.sportbooking.entity.BookingEquipment"/>
+<mapping class="com.sportbooking.entity.Review"/>
+<mapping class="com.sportbooking.entity.Announcement"/>
+<mapping class="com.sportbooking.entity.Faq"/>
+
+</session-factory>
+</hibernate-configuration>
