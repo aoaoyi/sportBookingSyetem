@@ -1,4 +1,4 @@
-package com.sportbooking.servlet;
+package com.sportbooking.servlet.user;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -60,6 +60,6 @@ public class MyBookingsServlet extends HttpServlet {
         request.setAttribute("upcoming", upcoming);
         request.setAttribute("history", history);
         request.setAttribute("now", now);
-        request.getRequestDispatcher("/WEB-INF/views/my-bookings.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/user/my-bookings.jsp").forward(request, response);
     }
 }
