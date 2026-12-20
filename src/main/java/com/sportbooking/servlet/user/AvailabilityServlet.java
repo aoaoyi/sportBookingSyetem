@@ -102,7 +102,7 @@ public class AvailabilityServlet extends HttpServlet {
         request.setAttribute("maxDate", maxDate);
         request.setAttribute("loggedIn", SessionUser.getUserId(request) != null);
         request.setAttribute("isAdmin", SessionUser.isAdmin(request));
-        request.getRequestDispatcher("/WEB-INF/views/availability.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/views/user/availability.jsp").forward(request, response);
     }
 
     static Integer parseInt(String value) {
