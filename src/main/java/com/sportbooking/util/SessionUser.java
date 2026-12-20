@@ -1,5 +1,7 @@
 package com.sportbooking.util;
 
+import com.sportbooking.model.Role;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
@@ -14,6 +16,7 @@ import jakarta.servlet.http.HttpSession;
 public class SessionUser {
 
     public static final String ATTR_USER_ID = "userId";
+    public static final String ATTR_EMAIL = "email";
     public static final String ATTR_ROLE = "role";
 
     /** Page to send people to when they must log in first. */
@@ -30,8 +33,31 @@ public class SessionUser {
         return (id instanceof Integer) ? (Integer) id : null;
     }
 
+    public static String getEmail(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session == null) {
+            return null;
+        }
+        Object email = session.getAttribute(ATTR_EMAIL);
+        return (email instanceof String) ? (String) email : null;
+    }
+    
     public static boolean isAdmin(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
-        return session != null && "admin".equals(session.getAttribute(ATTR_ROLE));
+        return session != null && "ADMIN".equals(session.getAttribute(ATTR_ROLE));
+    }
+    
+    public static Role getRole(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session == null) return Role.GUEST;
+        Object r = session.getAttribute(ATTR_ROLE);
+        if (r instanceof String s) {
+            try {
+                return Role.valueOf(s);
+            } catch (IllegalArgumentException e) {
+                return Role.GUEST;
+            }
+        }
+        return Role.GUEST;
     }
 }
