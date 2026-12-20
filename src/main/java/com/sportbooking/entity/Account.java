@@ -8,6 +8,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.DiscriminatorType;
+import jakarta.persistence.Transient;
+import com.sportbooking.model.Role;
 
 /**
  * Table accounts - parent of User and Admin (ERD: Account ISA User / Admin).
@@ -19,7 +23,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "accounts")
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Account {
+public abstract class Account {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,6 +42,9 @@ public class Account {
 
     @Column(name = "phone", nullable = false, length = 20)
     private String phone;
+    
+    @Transient //role should not be saved
+    public abstract Role getRole();
 
     public Account() {}
 
