@@ -19,7 +19,7 @@
 <main class="flex-grow-1 d-flex align-items-center justify-content-center px-3 py-5">
     <div class="auth-card wide">
         <h1 class="auth-title">Create an account</h1>
-        <p class="auth-subtitle">Register with your student details to start booking.</p>
+        <p class="auth-subtitle">Register with your details to start booking.</p>
 
         <c:if test="${not empty error}">
             <div class="alert alert-danger py-2" role="alert"><c:out value="${error}"/></div>
@@ -42,7 +42,7 @@
                     <input type="tel" class="form-control" id="phone" name="phone" maxlength="20" value="<c:out value='${phone}'/>" required>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label for="studentId" class="form-label">Student ID</label>
+                    <label for="studentId" class="form-label">Student/Staff ID</label>
                     <input type="text" class="form-control" id="studentId" name="studentId" maxlength="20" value="<c:out value='${studentId}'/>" required>
                 </div>
             </div>
