@@ -1,6 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.List, java.util.Map, java.util.Locale" %>
 <%@ page import="com.sportbooking.entity.Review, com.sportbooking.entity.Facility, com.sportbooking.util.HtmlUtil" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="activePage" value="reviews" scope="request"/>
 <%!
     /** 4 -> four filled stars + one empty star */
     private static String stars(int rating) {
@@ -35,17 +37,20 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<%= ctx %>/css/booking.css">
     <link rel="stylesheet" href="<%= ctx %>/css/admin.css">
+    <link rel="stylesheet" href="<%= ctx %>/css/header.css">
 </head>
 <body class="booking-page">
 
+<jsp:include page="/WEB-INF/views/fragments/headerAdmin.jsp"/> <!--admin header-->
+
 <main class="container py-4 py-lg-5">
 
-    <header class="admin-header">
+    <div class="admin-header">
         <div>
             <p class="eyebrow mb-1">Administration</p>
             <h1 class="h2 fw-bold mb-0">Manage Reviews</h1>
         </div>
-    </header>
+    </div>
 
     <% if (message != null) { %><div class="alert alert-success" role="status"><%= HtmlUtil.esc(message) %></div><% } %>
     <% if (error != null) { %><div class="alert alert-danger" role="alert"><%= HtmlUtil.esc(error) %></div><% } %>
