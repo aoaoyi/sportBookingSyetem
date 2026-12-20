@@ -1,0 +1,195 @@
+@charset "UTF-8";
+
+/*Header*/
+header {
+    width: 100%;
+    background-color: #1b5e30;
+    font-family: "Trebuchet MS", sans-serif;
+    position: relative;
+    z-index: 1001;
+}
+
+header .navbar {
+    background-color: #1b5e30;
+    padding: 12px 0;
+}
+
+header .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+/*Logo / title*/
+.navbar-brand.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0 16px 0 0;
+    white-space: normal;
+}
+
+.logo img {
+    width: clamp(45px, 5vw, 75px);
+    height: auto;
+    flex-shrink: 0;
+}
+
+.logo span {
+    font-size: clamp(40px, 2.2vw, 60px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #f8f9fa;
+}
+
+/*Navigation links*/
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(4px, 1vw, 16px);
+    min-width: 0;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px clamp(8px, 1vw, 14px);
+    border-radius: 12px;
+    color: #f8f9fa;
+    font-size: clamp(15px, 1.4vw, 20px);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: #f8f9fa;
+    color: #1b5e30;
+}
+
+.nav-links a:hover {
+    transform: translateY(-2px);
+}
+
+/*Hamburger Icon*/
+.navbar-toggler {
+    flex-shrink: 0;
+    border: 2px solid #f8f9fa;
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23f8f9fa' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 1px #f8f9fa;
+}
+
+/*Tablet (<= 900px)*/
+@media (max-width: 991px) {
+    header .nav-links a img {
+        width: 65px;
+        height: 40px;
+    }
+    
+    .logo span {
+    font-size: clamp(25px, 2.2vw, 50px);
+}
+}
+
+/*Phone (<= 600px)*/
+@media (max-width: 600px) {
+    header {
+        min-height: auto;
+    }
+
+    header .container-fluid {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .logo {
+        max-width: calc(100% - 65px);
+        gap: 6px;
+    }
+
+    .logo img {
+        width: clamp(38px, 12vw, 55px);
+    }
+
+    .logo span {
+        font-size: clamp(17px, 5vw, 25px);
+    }
+
+    .navbar-toggler {
+        padding: 6px 8px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 10px 5px;
+    }
+
+    .nav-links a {
+        padding: 8px;
+        font-size: clamp(13px, 3.5vw, 17px);
+    }
+
+    header .nav-links a img {
+        width: 50px;
+        height: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-links a {
+        transition: none;
+    }
+}
+
+/*Admin header*/
+.nav-links .dropdown-toggle.show {
+    background-color: #f8f9fa;
+    color: #31806c;
+}
+
+.nav-links-panel {
+    background-color: #1b5e30;
+    border: 1px solid rgba(248, 249, 250, 0.3);
+    border-radius: 12px;
+    padding: 6px;
+    min-width: 200px;
+}
+
+.nav-links-panel a {
+    margin: 5px;
+    justify-content: flex-start;
+}
+
+@media (max-width: 1199px) {
+    .admin-header .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 12px 0 4px;
+    }
+
+    .nav-links-panel {
+        text-align: center;
+    }
+
+    .nav-links-panel a {
+        justify-content: center;
+    }
+}

@@ -1,0 +1,81 @@
+@charset "UTF-8";
+
+#footer {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #1b5e30;
+    padding: 25px 15px;
+    overflow-wrap: anywhere;
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+#footer .footer-row {
+    align-items: flex-start;
+    row-gap: 20px;
+}
+
+/*Info*/
+#footer .footer-info {
+    text-align: left;
+}
+
+#footer p {
+    margin: 8px 0;
+    font-size: 15px;
+    font-weight: bold;
+    color: #f8f9fa;
+    line-height: 1.6;
+}
+
+/*Quick links*/
+#footer .footer-links {
+    text-align: left;
+}
+
+#footer .footer-heading {
+    margin: 8px 0 6px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #f8f9fa;
+}
+
+#footer .footer-links ul {
+    text-decoration: underline;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#footer .footer-links li {
+    margin: 6px 0;
+}
+
+#footer .footer-links a {
+    color: #f8f9fa;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    transition: background-color 0.3s ease;;
+}
+
+#footer .footer-links a:hover,
+#footer .footer-links a:focus {
+    background-color: rgba(0, 0, 0, 0.18);
+    text-decoration: underline;
+    color: #f8f9fa;
+    opacity: 1;
+}
+
+/*Tablet and phone*/
+@media (max-width: 767px) {
+    #footer .footer-info,
+    #footer .footer-links {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #footer .footer-links a {
+        transition: none;
+    }
+}

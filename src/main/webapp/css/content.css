@@ -1,0 +1,42 @@
+@charset "UTF-8";
+/*for about, contact and policy pages*/
+
+body.content-page {
+    background-color: #f8f9fa;
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+.content-card {
+    width: 100%;
+    max-width: 800px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 .35rem 1rem rgba(27, 94, 48, .12);
+    padding: clamp(20px, 4vw, 36px);
+}
+
+.content-card h1 {
+    margin: 0 0 16px;
+    font-size: clamp(24px, 3.5vw, 32px);
+    font-weight: 700;
+    color: #31806c;
+}
+
+.content-card h2 {
+    margin: 22px 0 8px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #31806c;
+}
+
+.content-card p,
+.content-card li {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #343a40;
+}
+
+.content-card a {
+    color: #31806c;
+    font-weight: 600;
+}
