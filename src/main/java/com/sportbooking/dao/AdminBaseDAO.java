@@ -14,7 +14,7 @@ import com.sportbooking.util.HibernateUtil;
  *   write(...) - the same inside a Transaction: begin -> work -> commit (rollback on error),
  *                exactly the steps of the Week 11 lecture (beginTransaction / persist / commit).
  */
-public abstract class AdminBaseDAO {
+public abstract class AdminBaseDAO extends BaseDAO{
 
     /**
      * An error the admin should see, e.g. "This category still has 3 facilities".
@@ -28,28 +28,8 @@ public abstract class AdminBaseDAO {
         }
     }
 
-    protected <T> T read(Function<Session, T> work) {
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return work.apply(session);
-        }
-    }
-
-    protected <T> T write(Function<Session, T> work) {
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            Transaction tx = session.beginTransaction();
-            try {
-                T result = work.apply(session);
-                tx.commit();
-                return result;
-            } catch (RuntimeException e) {
-                if (tx.isActive()) {
-                    tx.rollback();
-                }
-                throw e;
-            }
-        }
-    }
-
+    //read and write functions extended from BaseDAO
+    
     /**
      * The admin who publishes an announcement / FAQ: the logged-in admin (from the session).
      * Until member A's login is finished nobody is logged in, so the first admin account
