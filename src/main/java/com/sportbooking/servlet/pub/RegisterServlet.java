@@ -9,6 +9,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.util.regex.Pattern;
 
 
 @WebServlet("/register")
@@ -53,6 +54,8 @@ public class RegisterServlet extends HttpServlet {
         req.getRequestDispatcher("/WEB-INF/views/pub/register.jsp").forward(req, res);
     }
 
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
+    
     private String validate(String fullName, String email, String phone, String studentId, String password, String confirm) {
     	if (fullName == null || fullName.isBlank()) {
             return "Please enter your full name.";
@@ -60,7 +63,7 @@ public class RegisterServlet extends HttpServlet {
         if (fullName.trim().length() > 100) {
             return "Full name is too long.";
         }
-    	if (email == null || email.isBlank() || !email.contains("@")) {
+    	if (email == null || email.isBlank() || !EMAIL_PATTERN.matcher(email.trim()).matches()) {
             return "Please enter a valid email address.";
         }
     	if (phone == null || !phone.trim().matches("\\+?[0-9 \\-]{10,11}")) {
