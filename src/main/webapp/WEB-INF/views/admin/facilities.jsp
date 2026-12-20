@@ -1,6 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="java.util.List, java.util.Map" %>
 <%@ page import="com.sportbooking.entity.Facility, com.sportbooking.entity.FacilityCategory, com.sportbooking.util.HtmlUtil" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="activePage" value="facilities" scope="request"/>
 <%
     String ctx = request.getContextPath();
     String message = (String) request.getAttribute("adminMessage");
@@ -22,12 +24,15 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="<%= ctx %>/css/booking.css">
     <link rel="stylesheet" href="<%= ctx %>/css/admin.css">
+    <link rel="stylesheet" href="<%= ctx %>/css/header.css">
 </head>
 <body class="booking-page">
 
+<jsp:include page="/WEB-INF/views/fragments/headerAdmin.jsp"/> <!--admin header-->
+
 <main class="container py-4 py-lg-5">
 
-    <header class="admin-header">
+    <div class="admin-header">
         <div>
             <p class="eyebrow mb-1">Administration</p>
             <h1 class="h2 fw-bold mb-0">Manage Facilities</h1>
@@ -41,7 +46,7 @@
                 data-field-facility-rules="" data-field-graph="" data-field-description="">
             + Add Facility
         </button>
-    </header>
+    </div>
 
     <% if (noCategories) { %>
         <div class="alert alert-warning">Add a category first (Manage Categories) - every facility needs one.</div>
