@@ -14,11 +14,11 @@
 <link rel="stylesheet" href="<%= ctx %>/css/footer.css">
 <link rel="stylesheet" href="<%= ctx %>/css/content.css">
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
 <jsp:include page="/WEB-INF/views/fragments/header.jsp"/> <!--header-->
 
-<main class="flex-grow-1 d-flex justify-content-center px-3 py-5">
+<main class="flex-grow-1 d-flex justify-content-center align-items-start px-3 py-5">
     <div class="content-card">
         <h1>Booking Policy</h1>
 
