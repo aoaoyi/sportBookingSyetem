@@ -52,7 +52,7 @@ public class BookingDetailsServlet extends HttpServlet {
             }
             request.setAttribute("booking", booking);
             request.setAttribute("now", LocalDateTime.now());
-            request.getRequestDispatcher("/WEB-INF/views/booking-details.jsp").forward(request, response);
+            request.getRequestDispatcher("/WEB-INF/views/user/booking-details.jsp").forward(request, response);
         } catch (SQLException e) {
             log("Could not load booking " + bookingId, e);
             response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Could not load the booking");
