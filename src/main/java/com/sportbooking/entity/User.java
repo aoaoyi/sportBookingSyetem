@@ -1,6 +1,9 @@
 package com.sportbooking.entity;
 
+import com.sportbooking.model.Role;
+
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.PrimaryKeyJoinColumn;
 import jakarta.persistence.Table;
@@ -19,4 +22,7 @@ public class User extends Account {
 
     public String getStudentId() { return studentId; }
     public void setStudentId(String studentId) { this.studentId = studentId; }
+    
+    @Override
+    public Role getRole() { return Role.USER; }
 }
