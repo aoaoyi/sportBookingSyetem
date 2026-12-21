@@ -17,7 +17,7 @@
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("d MMM, HH:mm", java.util.Locale.ENGLISH);
     private static final DateTimeFormatter HH_MM = DateTimeFormatter.ofPattern("HH:mm", java.util.Locale.ENGLISH);
 
-    /** One booking card. Used in both tabs. */
+   
     private String card(Booking b, LocalDateTime now, String ctx) {
         StringBuilder h = new StringBuilder();
         String status = b.getStatus().toLowerCase();

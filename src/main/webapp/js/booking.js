@@ -1,23 +1,15 @@
-// =========================================================
-// booking.js - Availability & Booking page
-//   - live summary and total while the user picks slots / equipment
-//   - +/- buttons for equipment quantity
-//   - validation before the form is sent
-// The server checks everything again, this is only for a better experience.
-// =========================================================
+
 
 (function () {
     "use strict";
 
     var MAX_QTY = 10;
 
-    // ---------- Step 1: facility + date ----------
     var searchForm = document.getElementById("searchForm");
     if (searchForm) {
         var facilitySelect = document.getElementById("facilityId");
         var dateInput = document.getElementById("date");
 
-        // reload the grid as soon as the facility or date changes
         facilitySelect.addEventListener("change", function () {
             if (facilitySelect.value) searchForm.submit();
         });
@@ -37,11 +29,11 @@
     }
 
     function isDateInRange(input) {
-        // yyyy-mm-dd strings compare correctly as text
+       
         return input.value !== "" && input.value >= input.min && input.value <= input.max;
     }
 
-    // ---------- any form with data-confirm (Pay, Cancel) asks first ----------
+   
     document.querySelectorAll("form[data-confirm]").forEach(function (f) {
         f.addEventListener("submit", function (e) {
             if (!confirm(f.dataset.confirm)) {
@@ -53,7 +45,7 @@
         });
     });
 
-    // ---------- Step 2 + 3: slots, equipment, summary ----------
+   
     var form = document.getElementById("bookingForm");
     if (!form) return;
 
@@ -100,7 +92,7 @@
             e.preventDefault();
             return;
         }
-        // stop double-clicks from sending the form twice
+      
         if (bookBtn) {
             bookBtn.disabled = true;
             bookBtn.textContent = "Reserving...";
@@ -134,7 +126,7 @@
     function updateSummary() {
         var total = 0;
 
-        // time slots
+      
         var slots = selectedSlots();
         clear(summarySlots);
         if (slots.length === 0) {
@@ -148,7 +140,7 @@
             });
         }
 
-        // equipment
+       
         clear(summaryEquipment);
         var anyEquipment = false;
         qtyInputs.forEach(function (q) {

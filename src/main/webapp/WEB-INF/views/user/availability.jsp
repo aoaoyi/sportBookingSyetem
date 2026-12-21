@@ -57,12 +57,17 @@
         <div class="alert alert-danger" role="alert"><%= HtmlUtil.esc(error) %></div>
     <% } %>
 
-    <!-- Step 1: facility + date (GET, reloads the grid) -->
+   
     <form id="searchForm" class="card search-card mb-4" method="get" action="<%= ctx %>/availability">
         <div class="card-body row g-3 align-items-end">
             <div class="col-md-6">
                 <label for="facilityId" class="form-label fw-semibold">Facility</label>
-                <select id="facilityId" name="facilityId" class="form-select" required>
+                <select id="facilityId"
+                     name="facilityId"
+                     class="form-select"
+                     required
+                     oninvalid="this.setCustomValidity('Please select a facility.')"
+                     oninput="this.setCustomValidity('')">
                     <option value="">Choose a facility...</option>
                     <% if (facilities != null) {
                            for (Facility f : facilities) {
@@ -100,7 +105,7 @@
 
 <% } else { %>
 
-    <!-- Step 2 + 3: slots and equipment (POST, creates the booking) -->
+   
     <form id="bookingForm" method="post" action="<%= ctx %>/book" novalidate
           data-facility="<%= HtmlUtil.esc(facility.getName()) %>"
           data-date="<%= HtmlUtil.esc(date.format(niceDate)) %>">
@@ -197,7 +202,7 @@
                 </section>
             </div>
 
-            <!-- Summary -->
+        
             <div class="col-lg-4">
                 <aside class="card summary-card">
                     <div class="card-body">
