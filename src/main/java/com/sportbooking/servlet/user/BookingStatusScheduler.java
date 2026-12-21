@@ -1,4 +1,4 @@
-package com.sportbooking.servlet;
+package com.sportbooking.servlet.user;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;

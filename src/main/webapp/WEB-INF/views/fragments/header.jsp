@@ -19,6 +19,9 @@
                     <a href="${ctx}/home" class="${activePage == 'home' ? 'active' : ''}">Home</a>
                     <a href="${ctx}/facilities" class="${activePage == 'details' ? 'active' : ''}">Facilities</a>
                     <a href="${ctx}/availability" class="${activePage == 'booking' ? 'active' : ''}">Booking</a>
+                    <c:if test="${not empty sessionScope.userId and sessionScope.role != 'ADMIN'}">
+                        <a href="${ctx}/my-bookings" class="${activePage == 'mybookings' ? 'active' : ''}">My Bookings</a>
+                    </c:if>
                     <a href="${ctx}/about" class="${activePage == 'about' ? 'active' : ''}">About</a>
 
                     <c:choose>

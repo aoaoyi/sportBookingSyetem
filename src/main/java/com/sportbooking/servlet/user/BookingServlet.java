@@ -1,4 +1,4 @@
-package com.sportbooking.servlet;
+package com.sportbooking.servlet.user;
 
 import java.io.IOException;
 import java.net.URLEncoder;

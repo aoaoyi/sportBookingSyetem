@@ -13,9 +13,9 @@
     String ctx = request.getContextPath();
 %>
 <%!
-    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE, d MMM yyyy");
-    private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("d MMM, HH:mm");
-    private static final DateTimeFormatter HH_MM = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE, d MMM yyyy", java.util.Locale.ENGLISH);
+    private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("d MMM, HH:mm", java.util.Locale.ENGLISH);
+    private static final DateTimeFormatter HH_MM = DateTimeFormatter.ofPattern("HH:mm", java.util.Locale.ENGLISH);
 
     /** One booking card. Used in both tabs. */
     private String card(Booking b, LocalDateTime now, String ctx) {
@@ -76,21 +76,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Bookings | Campus Sports Booking</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="<%= ctx %>/css/header.css">
+    <link rel="stylesheet" href="<%= ctx %>/css/footer.css">
     <link rel="stylesheet" href="<%= ctx %>/css/booking.css">
 </head>
-<body class="booking-page">
+<body class="booking-page d-flex flex-column min-vh-100">
 
-<main class="container py-4 py-lg-5">
+<% request.setAttribute("activePage", "mybookings"); %>
+<jsp:include page="/WEB-INF/views/fragments/header.jsp"/> <!--header-->
+
+<main class="container py-4 py-lg-5 flex-grow-1">
     <div class="row justify-content-center">
         <div class="col-lg-9">
 
-            <header class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                 <div>
                     <p class="eyebrow mb-1">Your account</p>
                     <h1 class="h2 fw-bold mb-0">My bookings</h1>
                 </div>
                 <a href="<%= ctx %>/availability" class="btn btn-brand">Book a facility</a>
-            </header>
+            </div>
 
             <% if (error != null) { %><div class="alert alert-danger" role="alert"><%= HtmlUtil.esc(error) %></div><% } %>
             <% if (message != null) { %><div class="alert alert-success" role="status"><%= HtmlUtil.esc(message) %></div><% } %>
@@ -144,5 +149,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="<%= ctx %>/js/booking.js"></script>
+<jsp:include page="/WEB-INF/views/fragments/footer.jsp"/> <!--footer-->
 </body>
 </html>

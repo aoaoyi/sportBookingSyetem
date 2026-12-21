@@ -7,8 +7,8 @@
     LocalDateTime now = (LocalDateTime) request.getAttribute("now");
     String error = (String) request.getAttribute("bookingError");
     String message = (String) request.getAttribute("bookingMessage");
-    DateTimeFormatter niceDate = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy");
-    DateTimeFormatter dateTime = DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm");
+    DateTimeFormatter niceDate = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", java.util.Locale.ENGLISH);
+    DateTimeFormatter dateTime = DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm", java.util.Locale.ENGLISH);
     String ctx = request.getContextPath();
     String status = booking.getStatus();
 
@@ -35,11 +35,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Booking <%= HtmlUtil.esc(booking.getReference()) %> | Campus Sports Booking</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="<%= ctx %>/css/header.css">
+    <link rel="stylesheet" href="<%= ctx %>/css/footer.css">
     <link rel="stylesheet" href="<%= ctx %>/css/booking.css">
 </head>
-<body class="booking-page">
+<body class="booking-page d-flex flex-column min-vh-100">
 
-<main class="container py-4 py-lg-5">
+<% request.setAttribute("activePage", "booking"); %>
+<jsp:include page="/WEB-INF/views/fragments/header.jsp"/> <!--header-->
+
+<main class="container py-4 py-lg-5 flex-grow-1">
     <div class="row justify-content-center">
         <div class="col-lg-7">
 
@@ -136,6 +141,8 @@
     </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="<%= ctx %>/js/booking.js"></script>
+<jsp:include page="/WEB-INF/views/fragments/footer.jsp"/> <!--footer-->
 </body>
 </html>

@@ -17,8 +17,8 @@
     boolean loggedIn = Boolean.TRUE.equals(request.getAttribute("loggedIn"));
     boolean isAdmin = Boolean.TRUE.equals(request.getAttribute("isAdmin"));
 
-    DateTimeFormatter niceDate = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy");
-    DateTimeFormatter hhmm = DateTimeFormatter.ofPattern("HH:mm");
+    DateTimeFormatter niceDate = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", java.util.Locale.ENGLISH);
+    DateTimeFormatter hhmm = DateTimeFormatter.ofPattern("HH:mm", java.util.Locale.ENGLISH);
     String ctx = request.getContextPath();
 
     int freeCount = 0;
@@ -33,20 +33,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Check Availability &amp; Book | Campus Sports Booking</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="<%= ctx %>/css/header.css">
+    <link rel="stylesheet" href="<%= ctx %>/css/footer.css">
     <link rel="stylesheet" href="<%= ctx %>/css/booking.css">
 </head>
-<body class="booking-page">
+<body class="booking-page d-flex flex-column min-vh-100">
 
-<main class="container py-4 py-lg-5">
+<% request.setAttribute("activePage", "booking"); %>
+<jsp:include page="/WEB-INF/views/fragments/header.jsp"/> <!--header-->
 
-    <header class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+<main class="container py-4 py-lg-5 flex-grow-1">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
       <div>
         <p class="eyebrow mb-1">Facility booking</p>
         <h1 class="h2 fw-bold mb-1">Check availability &amp; book</h1>
         <p class="text-secondary mb-0">Pick a facility and a date, then choose one or more free time slots.</p>
       </div>
       <% if (loggedIn) { %><a href="<%= ctx %>/my-bookings" class="btn btn-outline-secondary">My bookings</a><% } %>
-    </header>
+    </div>
 
     <% if (error != null) { %>
         <div class="alert alert-danger" role="alert"><%= HtmlUtil.esc(error) %></div>
@@ -215,9 +220,9 @@
                         <% } else if (!loggedIn) { %>
                             <div class="alert alert-info small mt-3 mb-2">
                                 You can check availability without an account, but you need to
-                                <a href="<%= ctx %>/login.jsp" class="alert-link">log in</a> to book.
+                                <a href="<%= ctx %>/login" class="alert-link">log in</a> to book.
                             </div>
-                            <a href="<%= ctx %>/login.jsp" class="btn btn-brand w-100">Log in to book</a>
+                            <a href="<%= ctx %>/login" class="btn btn-brand w-100">Log in to book</a>
                         <% } else { %>
                             <button id="bookBtn" type="submit" class="btn btn-brand w-100 mt-3" disabled>Reserve &amp; continue to payment</button>
                         <% } %>
@@ -236,5 +241,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="<%= ctx %>/js/booking.js"></script>
+<jsp:include page="/WEB-INF/views/fragments/footer.jsp"/> <!--footer-->
 </body>
 </html>

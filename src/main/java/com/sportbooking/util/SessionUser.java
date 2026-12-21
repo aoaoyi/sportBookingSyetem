@@ -20,7 +20,7 @@ public class SessionUser {
     public static final String ATTR_ROLE = "role";
 
     /** Page to send people to when they must log in first. */
-    public static final String LOGIN_PAGE = "login.jsp";
+    public static final String LOGIN_PAGE = "login";
 
     private SessionUser() {}
 
