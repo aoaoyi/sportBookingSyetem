@@ -4,6 +4,7 @@ import java.io.IOException;
 
 import com.sportbooking.dao.AccountDAO;
 import com.sportbooking.entity.Account;
+import com.sportbooking.model.Role;
 import com.sportbooking.util.SessionUser;
 
 import jakarta.servlet.ServletException;
@@ -53,7 +54,15 @@ public class LoginServlet extends HttpServlet{
 	        session.setAttribute(SessionUser.ATTR_ROLE, account.getRole().name());
 
 	        String next = req.getParameter("next");
-	        if (next == null || !next.startsWith("/") || next.startsWith("//")) {
+	        boolean safeNext = next != null && next.startsWith("/") && !next.startsWith("//");
+
+	        if (account.getRole() == Role.ADMIN) {
+	            // Admins always land in the admin area: their own admin link if they had one, otherwise the dashboard
+	            if (!safeNext || !(next.equals("/admin") || next.startsWith("/admin/"))) {
+	                next = "/admin";
+	            }
+	        } else if (!safeNext || next.equals("/admin") || next.startsWith("/admin/")) {
+	            // Users go back to the page they wanted, or to the home page
 	            next = "/home";
 	        }
 	        res.sendRedirect(req.getContextPath() + next);
