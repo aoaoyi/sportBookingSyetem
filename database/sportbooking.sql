@@ -366,6 +366,12 @@ INSERT INTO bookings (booking_id, user_id, facility_id, booking_date, total_fee,
   (11, 2, 1, '2027-01-15', 30.0, 'Confirmed', '2026-12-06 10:20:00', '2026-12-06 10:30:00'),
   (12, 3, 7, '2027-01-16', 8.0, 'Confirmed', '2026-12-06 11:00:00', '2026-12-06 11:05:00');
 
+-- A booking that is still waiting for payment (Pending).
+-- Dates use NOW() / CURDATE(), so it is always "1 hour ago, for 3 days later" whenever this script is run;
+-- with fixed dates it would be older than 24 h and the scheduler would cancel it at once.
+INSERT INTO bookings (booking_id, user_id, facility_id, booking_date, total_fee, status, created_at, paid_at) VALUES
+  (13, 2, 3, CURDATE() + INTERVAL 3 DAY, 52.0, 'Pending', NOW() - INTERVAL 1 HOUR, NULL);
+
 INSERT INTO booking_slots (booking_id, slot_id) VALUES
   (1, 11),
   (1, 12),
@@ -385,6 +391,11 @@ INSERT INTO booking_slots (booking_id, slot_id) VALUES
   (11, 14),
   (12, 88);
 
+-- Pending booking 13: Tennis Court 10:00-12:00
+INSERT INTO booking_slots (booking_id, slot_id) VALUES
+  (13, 31),
+  (13, 32);
+
 INSERT INTO booking_equipment (booking_id, equipment_id, quantity) VALUES
   (1, 1, 2),
   (1, 2, 1),
@@ -397,6 +408,11 @@ INSERT INTO booking_equipment (booking_id, equipment_id, quantity) VALUES
   (10, 6, 1),
   (11, 1, 2),
   (12, 7, 1);
+
+-- Pending booking 13: 2 tennis rackets + 1 can of balls  (2 h x RM15 + 2 x RM8 + 1 x RM6 = RM52)
+INSERT INTO booking_equipment (booking_id, equipment_id, quantity) VALUES
+  (13, 3, 2),
+  (13, 4, 1);
 
 INSERT INTO reviews (review_id, user_id, facility_id, rating, comment) VALUES
   (1, 2, 1, 5, 'Clean court and good lighting.'),

@@ -5,7 +5,7 @@
 <header>
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container-fluid px-lg-5">
-            <a class="navbar-brand logo" href="${ctx}/home">
+            <a class="navbar-brand logo" href="${ctx}/admin">
                 <span>Booking Admin</span>
             </a>
 
@@ -15,8 +15,9 @@
 
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <div class="nav-links ms-auto">
-                    <a href="${ctx}/home" class="${activePage == 'home' ? 'active' : ''}">Home</a>
                     <a href="${ctx}/admin" class="${activePage == 'dashboard' ? 'active' : ''}">Dashboard</a>
+                    <%-- The dashboard already links to every page with its tiles, so its header stays short --%>
+                    <c:if test="${activePage != 'dashboard'}">
                     <a href="${ctx}/admin/bookings" class="${activePage == 'bookings' ? 'active' : ''}">Bookings</a>
                     <a href="${ctx}/admin/facilities" class="${activePage == 'facilities' ? 'active' : ''}">Facilities</a>
                     <a href="${ctx}/admin/equipment" class="${activePage == 'equipment' ? 'active' : ''}">Equipment</a>
@@ -31,6 +32,7 @@
 						<a href="${ctx}/admin/categories" class="${activePage == 'categories' ? 'active' : ''}">Categories</a>
 						</div>
 					</div>
+                    </c:if>
 
                     <a href="${ctx}/logout">Logout</a>
                     

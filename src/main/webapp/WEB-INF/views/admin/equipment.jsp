@@ -2,7 +2,7 @@
 <%@ page import="java.util.List, java.util.Map, java.time.LocalDate, java.time.LocalTime" %>
 <%@ page import="com.sportbooking.entity.Equipment, com.sportbooking.entity.FacilityCategory, com.sportbooking.util.HtmlUtil" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<c:set var="activePage" value="equipments" scope="request"/>
+<c:set var="activePage" value="equipment" scope="request"/>
 <%
     String ctx = request.getContextPath();
     String message = (String) request.getAttribute("adminMessage");
