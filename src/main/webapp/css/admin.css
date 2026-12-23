@@ -5,6 +5,11 @@
    so the admin pages look the same as the booking pages.
    ========================================================= */
 
+/* white text while the button is pressed or its menu is open (booking.css does not set this) */
+.btn-brand {
+    --bs-btn-active-color: #fff;
+}
+
 /* outline version of C's .btn-brand (for the button that is not selected) */
 .btn-outline-brand {
     --bs-btn-color: var(--brand);
