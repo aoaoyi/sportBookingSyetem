@@ -1,0 +1,212 @@
+body {
+	background: #f7f8f7;
+	font-family: "Trebuchet MS", sans-serif;
+    color: black;
+}
+
+.home-banner {
+    width: 100%;
+    height: 450px;
+    background: #1b5e30;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-banner img {
+    width: 25%;
+    height: auto;
+    display: block;
+    transform: translateX(8%);
+}
+
+.home-facility-carousel {
+    width: 100%;
+    padding: 0 clamp(15px, 0.95vw, 15px);
+    box-sizing: border-box;
+    background-color: #1b5e30;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    width: max-content;
+    flex-wrap: nowrap;
+    transition: transform 0.7s ease;
+    will-change: transform;
+}
+
+.carousel-card {
+    flex: 0 0 auto;
+    display: block;
+    text-decoration: none;
+    color: white;
+    min-width: 0;
+}
+
+.carousel-image {
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.facility-hover-info {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    
+    padding: clamp(12px, 1.5vw, 20px);
+
+    background: rgba(0, 0, 0, 0.78);
+    color: white;
+
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+
+    z-index: 2;
+}
+
+.carousel-card:hover .facility-hover-info {
+    transform: translateY(0);
+}
+
+.hover-detail {
+    display: flex;
+    flex-direction: column;
+}
+
+.hover-detail strong {
+    display: block;
+    margin-bottom: 0.32vw;
+    padding: 0;
+    font-size: clamp(16px, 1.59vw, 25px);
+}
+
+.hover-detail span {
+    display: block;
+    margin-bottom: 1.9vw;
+    font-size: clamp(13px, 1.14vw, 18px);
+    color: #dee2e6;
+}
+
+.hover-rules {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    font-size: clamp(15px, 1.46vw, 23px);
+}
+
+.facility-caption {
+    width: 100%;
+    min-height: 42px;
+
+    background-color: #1b5e30;
+    color: white;
+
+    font-size: 20px;
+
+    text-align: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.home-announcements {
+    padding: 45px clamp(20px, 5vw, 70px);
+}
+
+.home-announcements h2 {
+	font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.announcement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.announcement-card {
+    padding: 22px 25px;
+    border-left: 6px solid #1b5e30;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    color: rgb(90, 90, 90);
+}
+
+.announcement-card h3 {
+    margin-bottom: 10px;
+    color: black;
+}
+
+.announcement-facility {
+	margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.announcement-content {
+	margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.announcement-date {
+	margin-bottom: 0;
+    font-size: 14px;
+}
+
+.home-booking-access {
+	padding: 0 clamp(20px, 5vw, 70px) 45px;
+}
+
+.home-booking-button {
+    padding: 12px 30px;
+    border-radius: 8px;
+    
+    background-color: #1b5e30;
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.home-booking-button:hover {
+    background-color: #f7f8f7;
+    color: #1b5e30;
+}
+
+@media (max-width: 1000px) {
+    .home-banner img {
+        width: 40%;
+    }
+}
+    
+@media (max-width: 650px) {
+	.home-banner img {
+	    width: 50%;
+	}
+}
+
+@media (max-width: 450px) {
+	.home-banner img {
+	    width: 60%;
+	    transform: translateX(3%);
+	}
+}
