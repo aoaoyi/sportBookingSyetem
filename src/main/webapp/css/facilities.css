@@ -89,6 +89,30 @@ body {
     color: #f7f8f7;
 }
 
+.facility-booking-access {
+    padding-top: 25px;
+}
+
+.facility-booking-access .home-booking-button {
+    display: block;
+    width: fit-content;
+    padding: 12px 25px;
+    border-radius: 8px;
+
+    background-color: #1b5e30;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.facility-booking-access .home-booking-button:hover {
+    background-color: #f7f8f7;
+    color: #1b5e30;
+}
+
 .facility-content {
     min-width: 0;
 }
