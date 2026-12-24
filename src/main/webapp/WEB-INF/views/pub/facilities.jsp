@@ -50,6 +50,10 @@
 			        </div>
 			    </c:forEach>
 			</div>
+
+			<div class="facility-booking-access">
+			    <a href="<%= ctx %>/availability" class="home-booking-button">Book Now</a>
+			</div>
         </aside>
         
         <section class="facility-content">
