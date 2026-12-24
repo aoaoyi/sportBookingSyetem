@@ -1,6 +1,7 @@
 package com.sportbooking.dao;
 
 import java.util.List;
+import java.time.LocalDate;
 
 import com.sportbooking.entity.Admin;
 import com.sportbooking.entity.Announcement;
@@ -14,6 +15,18 @@ public class AnnouncementDAO extends AdminBaseDAO {
         return read(s -> s.createQuery(
                 "select a from Announcement a join fetch a.admin left join fetch a.facility "
               + "order by a.startDate desc, a.announcementId desc", Announcement.class)
+            .getResultList());
+    }
+
+    public List<Announcement> findActive(LocalDate today) {
+        return read(s -> s.createQuery(
+                "select a from Announcement a "
+              + "left join fetch a.facility "
+              + "where a.startDate <= :today "
+              + "and a.endDate >= :today "
+              + "order by a.startDate desc, a.announcementId desc",
+                Announcement.class)
+            .setParameter("today", today)
             .getResultList());
     }
 
