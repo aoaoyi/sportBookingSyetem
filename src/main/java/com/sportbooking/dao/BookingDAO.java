@@ -166,6 +166,24 @@ public class BookingDAO {
         return b.getBookingDate().atTime(first);
     }
 
+    /**
+     * True if the slot lies fully inside the facility's operating hours.
+     * A close time (or slot end) of 00:00 means midnight at the end of the day.
+     */
+    private static boolean withinOperatingHours(com.sportbooking.entity.Facility f,
+                                                LocalTime start, LocalTime end) {
+        LocalTime open = f.getOpenTime();
+        LocalTime close = f.getCloseTime();
+        if (open == null || close == null || start == null || end == null) {
+            return true; // no hours recorded: nothing to check against
+        }
+        int openMin = open.toSecondOfDay() / 60;
+        int closeMin = close.equals(LocalTime.MIDNIGHT) ? 24 * 60 : close.toSecondOfDay() / 60;
+        int startMin = start.toSecondOfDay() / 60;
+        int endMin = end.equals(LocalTime.MIDNIGHT) ? 24 * 60 : end.toSecondOfDay() / 60;
+        return startMin >= openMin && endMin <= closeMin && startMin < endMin;
+    }
+
     /** booking_date + end of the last slot */
     private static LocalDateTime endOf(com.sportbooking.entity.Booking b) {
         LocalTime last = b.getSlots().stream().map(s -> s.getEndTime())
@@ -214,6 +232,8 @@ public class BookingDAO {
                 .setParameter("cancelled", BookingRules.CANCELLED)
                 .getResultList());
 
+            com.sportbooking.entity.Facility facility = session.get(com.sportbooking.entity.Facility.class, facilityId);
+
             List<TimeSlot> list = new ArrayList<>();
             for (com.sportbooking.entity.TimeSlot ts : session.createQuery(
                     "from TimeSlot t where t.facility.facilityId = :fid order by t.startTime",
@@ -223,6 +243,10 @@ public class BookingDAO {
                 TimeSlot slot = toModel(ts, facilityId);
                 slot.setBooked(booked.contains(ts.getSlotId()));
                 slot.setPast(isPast(date, slot.getStartTime()));
+                // slots outside the facility's operating hours are shown as closed
+                if (facility != null && !withinOperatingHours(facility, ts.getStartTime(), ts.getEndTime())) {
+                    slot.setStatus(com.sportbooking.entity.TimeSlot.UNAVAILABLE);
+                }
                 list.add(slot);
             }
             return list;
@@ -321,6 +345,10 @@ public class BookingDAO {
                 }
                 if (isPast(date, s.getStartTime())) {
                     throw new BookingException("The slot " + m.getLabel() + " has already started or passed.");
+                }
+                if (!withinOperatingHours(facility, s.getStartTime(), s.getEndTime())) {
+                    throw new BookingException("The slot " + m.getLabel() + " is outside the operating hours of "
+                            + facility.getName() + " (" + facility.getOpenTime() + " - " + facility.getCloseTime() + ").");
                 }
             }
 
